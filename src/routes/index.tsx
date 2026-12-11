@@ -17,8 +17,9 @@ import hero3 from "@/assets/hero-3.jpg.asset.json";
 import hero4 from "@/assets/hero-4.jpg.asset.json";
 import hero5 from "@/assets/hero-5.jpg.asset.json";
 import hero6 from "@/assets/hero-6.jpg.asset.json";
+import hero7 from "@/assets/hero-7.jpg.asset.json";
 
-const HERO_IMAGES = [hero6.url, hero1, hero2, hero3.url, hero4.url, hero5.url];
+const HERO_IMAGES = [hero6.url, hero7.url, hero1, hero2, hero3.url, hero4.url, hero5.url];
 
 export const Route = createFileRoute("/")({
   head: () => ({
