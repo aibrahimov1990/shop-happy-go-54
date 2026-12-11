@@ -25,6 +25,7 @@ export type Database = {
           session_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_ms?: number | null
@@ -54,6 +55,7 @@ export type Database = {
           shopify_discount_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -82,6 +84,7 @@ export type Database = {
           shopify_discount_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           email: string
@@ -118,7 +121,7 @@ export type Database = {
           completed_at: string | null
           created_at: string
           dominant_error_code: string | null
-          error_breakdown: Json
+          error_breakdown: NonNullable<Json>
           failure_count: number
           id: string
           image_path: string | null
@@ -141,6 +144,7 @@ export type Database = {
           transient_failure_count: number
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           anonymous_recipients?: number
           body: string
@@ -148,7 +152,7 @@ export type Database = {
           completed_at?: string | null
           created_at?: string
           dominant_error_code?: string | null
-          error_breakdown?: Json
+          error_breakdown?: NonNullable<Json>
           failure_count?: number
           id?: string
           image_path?: string | null
@@ -178,7 +182,7 @@ export type Database = {
           completed_at?: string | null
           created_at?: string
           dominant_error_code?: string | null
-          error_breakdown?: Json
+          error_breakdown?: NonNullable<Json>
           failure_count?: number
           id?: string
           image_path?: string | null
@@ -212,6 +216,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -242,6 +247,7 @@ export type Database = {
           token_updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           broadcast_id?: string | null
           deleted_at?: string
@@ -277,6 +283,7 @@ export type Database = {
           starts_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           enabled?: boolean
           headline?: string
@@ -312,6 +319,7 @@ export type Database = {
           shopify_product_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           edit_id: string
@@ -359,6 +367,7 @@ export type Database = {
           title: string
           viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           client_email: string
           client_user_id?: string | null
@@ -396,6 +405,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -428,6 +438,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -456,6 +467,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -476,6 +488,7 @@ export type Database = {
         Row: {
           domain: string
         }
+        ComputedFields: never
         Insert: {
           domain: string
         }
@@ -495,6 +508,7 @@ export type Database = {
           starts_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_gbp?: number
           enabled?: boolean
@@ -528,6 +542,7 @@ export type Database = {
           sender_id: string
           shopper_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           client_user_id: string
@@ -557,6 +572,7 @@ export type Database = {
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -579,6 +595,7 @@ export type Database = {
           shopify_product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           notified_at?: string
@@ -615,6 +632,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           brand?: string | null
@@ -647,6 +665,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -670,6 +689,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -691,6 +711,7 @@ export type Database = {
           shopify_product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -714,7 +735,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
