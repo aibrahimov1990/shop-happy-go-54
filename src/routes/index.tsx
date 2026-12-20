@@ -19,6 +19,10 @@ import hero5 from "@/assets/hero-5.jpg.asset.json";
 import hero6 from "@/assets/hero-6.jpg.asset.json";
 import hero7 from "@/assets/hero-7.jpg.asset.json";
 
+const DECEMBER_DROP_HERO = true;
+const DECEMBER_DROP_HANDLE = "december-drop";
+const DECEMBER_DROP_HERO_IMAGE = "https://cdn.shopify.com/s/files/1/0249/3343/3419/files/3f34adb5-b391-44ea-9876-dcfd9171e025.png?v=1797594919&width=1200";
+
 const HERO_IMAGES = [hero6.url, hero7.url, hero1, hero2, hero3.url, hero4.url, hero5.url];
 
 export const Route = createFileRoute("/")({
@@ -60,6 +64,7 @@ function Home() {
 
   const [heroIndex, setHeroIndex] = useState(0);
   useEffect(() => {
+    if (DECEMBER_DROP_HERO) return;
     const id = setInterval(() => {
       setHeroIndex((i) => (i + 1) % HERO_IMAGES.length);
     }, 5000);
@@ -75,6 +80,37 @@ function Home() {
 
       {/* Hero */}
       <section className="relative">
+        {DECEMBER_DROP_HERO ? (
+          <>
+            <Link
+              to="/collections/$handle"
+              params={{ handle: DECEMBER_DROP_HANDLE }}
+              aria-label="Shop the December Drop"
+              className="block"
+            >
+              <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
+                <img
+                  src={DECEMBER_DROP_HERO_IMAGE}
+                  alt="Under £2,500 Online Christmas Drop — Sunday 20th December, 8AM"
+                  width={1086}
+                  height={1448}
+                  fetchPriority="high"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </div>
+            </Link>
+            <div className="absolute bottom-8 left-0 right-0 px-6">
+              <Link
+                to="/collections/$handle"
+                params={{ handle: DECEMBER_DROP_HANDLE }}
+                className="inline-block bg-background text-foreground px-6 py-3 text-[11px] uppercase tracking-[0.25em]"
+              >
+                Shop Now
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
         <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
           {HERO_IMAGES.map((src, i) => (
             <img
@@ -101,6 +137,8 @@ function Home() {
             New Drops
           </Link>
         </div>
+          </>
+        )}
       </section>
 
       {/* Tagline strip */}
@@ -111,14 +149,6 @@ function Home() {
 
       <DropCountdownCard />
 
-      <Link
-        to="/december-drop"
-        className="block w-full px-6 py-7 border-b border-border/60 text-center"
-      >
-        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Now in the app</p>
-        <h2 className="font-serif text-3xl">The December Drop</h2>
-        <span className="inline-block mt-4 bg-foreground text-background px-5 py-2.5 text-[10px] uppercase tracking-[0.25em]">Discover →</span>
-      </Link>
 
 
       {/* Featured grid */}
