@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DecemberDropRouteImport } from './routes/december-drop'
 import { Route as EditsRouteImport } from './routes/edits'
 import { Route as NewArrivalsRouteImport } from './routes/new-arrivals'
 import { Route as OrdersRouteImport } from './routes/orders'
@@ -70,6 +71,11 @@ const AlertsRoute = AlertsRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecemberDropRoute = DecemberDropRouteImport.update({
+  id: '/december-drop',
+  path: '/december-drop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EditsRoute = EditsRouteImport.update({
@@ -274,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRoute
   '/alerts': typeof AlertsRoute
   '/auth': typeof AuthRoute
+  '/december-drop': typeof DecemberDropRoute
   '/edits': typeof EditsRouteWithChildren
   '/new-arrivals': typeof NewArrivalsRoute
   '/orders': typeof OrdersRoute
@@ -318,6 +325,7 @@ export interface FileRoutesByTo {
   '/account': typeof AccountRoute
   '/alerts': typeof AlertsRoute
   '/auth': typeof AuthRoute
+  '/december-drop': typeof DecemberDropRoute
   '/new-arrivals': typeof NewArrivalsRoute
   '/orders': typeof OrdersRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -361,6 +369,7 @@ export interface FileRoutesById {
   '/account': typeof AccountRoute
   '/alerts': typeof AlertsRoute
   '/auth': typeof AuthRoute
+  '/december-drop': typeof DecemberDropRoute
   '/edits': typeof EditsRouteWithChildren
   '/new-arrivals': typeof NewArrivalsRoute
   '/orders': typeof OrdersRoute
@@ -407,6 +416,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/alerts'
     | '/auth'
+    | '/december-drop'
     | '/edits'
     | '/new-arrivals'
     | '/orders'
@@ -451,6 +461,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/alerts'
     | '/auth'
+    | '/december-drop'
     | '/new-arrivals'
     | '/orders'
     | '/refund-policy'
@@ -493,6 +504,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/alerts'
     | '/auth'
+    | '/december-drop'
     | '/edits'
     | '/new-arrivals'
     | '/orders'
@@ -538,6 +550,7 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   AlertsRoute: typeof AlertsRoute
   AuthRoute: typeof AuthRoute
+  DecemberDropRoute: typeof DecemberDropRoute
   EditsRoute: typeof EditsRouteWithChildren
   NewArrivalsRoute: typeof NewArrivalsRoute
   OrdersRoute: typeof OrdersRoute
@@ -599,6 +612,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/december-drop': {
+      id: '/december-drop'
+      path: '/december-drop'
+      fullPath: '/december-drop'
+      preLoaderRoute: typeof DecemberDropRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/edits': {
@@ -906,6 +926,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRoute,
   AlertsRoute: AlertsRoute,
   AuthRoute: AuthRoute,
+  DecemberDropRoute: DecemberDropRoute,
   EditsRoute: EditsRouteWithChildren,
   NewArrivalsRoute: NewArrivalsRoute,
   OrdersRoute: OrdersRoute,

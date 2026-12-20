@@ -111,6 +111,15 @@ function Home() {
 
       <DropCountdownCard />
 
+      <Link
+        to="/december-drop"
+        className="block w-full px-6 py-7 border-b border-border/60 text-center"
+      >
+        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Now in the app</p>
+        <h2 className="font-serif text-3xl">The December Drop</h2>
+        <span className="inline-block mt-4 bg-foreground text-background px-5 py-2.5 text-[10px] uppercase tracking-[0.25em]">Discover →</span>
+      </Link>
+
 
       {/* Featured grid */}
       <section className="px-4 py-8">
